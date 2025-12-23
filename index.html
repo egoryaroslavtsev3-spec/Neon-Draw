@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Draw - Telegram Mini App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Холст для рисования -->
+        <canvas id="drawingCanvas"></canvas>
+        
+        <!-- Панель инструментов -->
+        <div class="toolbar">
+            <button id="rainbowMode" class="premium-btn" data-cost="10">
+                🌈 Радужный режим
+                <span class="stars">10 ⭐</span>
+            </button>
+            
+            <button id="botDraw" class="premium-btn" data-cost="50">
+                🤖 Бот рисует
+                <span class="stars">50 ⭐</span>
+            </button>
+            
+            <div class="color-picker">
+                <button class="color-btn" data-color="#ff0000" style="--color: #ff0000"></button>
+                <button class="color-btn" data-color="#00ff00" style="--color: #00ff00"></button>
+                <button class="color-btn" data-color="#0000ff" style="--color: #0000ff"></button>
+                <button class="color-btn" data-color="#ff00ff" style="--color: #ff00ff"></button>
+                <button class="color-btn" data-color="#ffff00" style="--color: #ffff00"></button>
+                <button class="color-btn" data-color="#00ffff" style="--color: #00ffff"></button>
+            </div>
+            
+            <div class="brush-controls">
+                <button id="brushSmall">●</button>
+                <button id="brushMedium">●●</button>
+                <button id="brushLarge">●●●</button>
+                <button id="eraser">🧹</button>
+                <button id="clear">🗑️</button>
+            </div>
+        </div>
+        
+        <!-- Информация о балансе -->
+        <div class="balance">
+            <span>Ваш баланс: </span>
+            <span id="starsBalance">0 ⭐</span>
+            <button id="addStars">+ Добавить Stars</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+    <script src="drawing-engine.js"></script>
+    <script src="payment-handler.js"></script>
+</body>
+</html>
